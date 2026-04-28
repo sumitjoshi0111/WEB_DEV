@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Dynamic Content</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            margin-top: 80px;
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 8px;
+            width: 80%;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #ff9800;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e68900;
+        }
+
+        ul {
+            text-align: left;
+            margin-top: 15px;
+        }
+    </style>
+
+    <script>
+        function addItem() {
+            var input = document.getElementById("textInput").value;
+
+            if (input == "") {
+                alert("Enter something!");
+                return;
+            }
+
+            // Create new list item
+            var li = document.createElement("li");
+            li.innerHTML = input;
+
+            // Append to list
+            document.getElementById("list").appendChild(li);
+
+            // Clear input
+            document.getElementById("textInput").value = "";
+        }
+
+        function changeHeading() {
+            document.getElementById("heading").innerHTML = "Content Updated!";
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2 id="heading">DOM Example</h2>
+
+        <input type="text" id="textInput" placeholder="Enter item">
+
+        <br>
+
+        <button onclick="addItem()">Add Item</button>
+        <button onclick="changeHeading()">Change Heading</button>
+
+        <ul id="list"></ul>
+
+    </div>
+
+</body>
+</html>
